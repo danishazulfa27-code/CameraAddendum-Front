@@ -8,8 +8,6 @@ export default function AboutScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [profilePhoto, setProfilePhoto] = useState(null);
-
-  // KUNCI UTAMA: State baru untuk ngontrol tampilan desain izinmu
   const [showMyPermissionDesign, setShowMyPermissionDesign] = useState(false);
 
   const cameraRef = useRef(null);
@@ -46,29 +44,22 @@ export default function AboutScreen() {
     }
   };
 
-  // --- LOGIKA BARU UNTUK TOMBOL "AMBIL FOTO" ---
   const handleAmbilFotoPress = () => {
-    // Apapun yang terjadi, munculin dulu desain izin punya kita
     setShowMyPermissionDesign(true); 
   };
 
-  // --- LOGIKA BARU UNTUK TOMBOL "BERI IZIN" DI DESAIN KITA ---
   const handleBeriIzinPress = async () => {
-    // 1. Panggil sistem buat minta izin asli (pop-up OS mungkin muncul di sini kalau belum pernah)
     const { granted } = await requestPermission(); 
-    
-    // 2. Kalau akhirnya dapet izin
     if (granted) {
-      setShowMyPermissionDesign(false); // Tutup desain izin kita
-      setIsCameraOpen(true);            // Buka kameranya
+      setShowMyPermissionDesign(false); 
+      setIsCameraOpen(true);            
     } else {
       Alert.alert("Akses Ditolak", "Kamera tidak bisa dibuka tanpa izin.");
     }
   };
 
 
-  // 4. Handle Rendering UI Desain Izin (Tampil kalau state showMyPermissionDesign = true)
-  // Perhatikan: ini sekarang di atas rendering isCameraOpen
+  // 4. Handle Rendering UI Perizinan Kamera 
   if (showMyPermissionDesign) {
      return (
         <View style={styles.container}>
@@ -132,7 +123,6 @@ export default function AboutScreen() {
         {/* Tombol Aksi */}
         <TouchableOpacity
           style={styles.button}
-          // UBAH FUNGSI ONPRESS DI SINI:
           onPress={handleAmbilFotoPress} 
         >
           <Text style={styles.buttonText}>
@@ -144,7 +134,7 @@ export default function AboutScreen() {
   );
 }
 
-// 7. Styling Komponen (Tidak ada yang diubah)
+// 7. Styling Komponen 
 const styles = StyleSheet.create({
   container: {
     flex: 1,

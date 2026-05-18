@@ -3,14 +3,13 @@ import { Text } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { MaterialIcons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/v  ector-icons";
 
 import { AuthProvider, AuthContext } from "./context/AuthContext";
 import LoginScreen from "./pages/LoginScreen";
 import HomeScreen from "./pages/HomeScreen";
 import HistoryScreen from "./pages/HistoryScreen";
 import DetailScreen from "./pages/DetailScreen";
-// 1. IMPORT FILE ABOUT SCREEN (Sesuaikan path folder kamu)
 import AboutScreen from "./pages/AboutScreen"; 
 
 const Tab = createBottomTabNavigator();
@@ -61,7 +60,6 @@ function AppTabs() {
           ),
         }}
       />
-      {/* 2. TAMBAHKAN TAB SCREEN UNTUK ABOUT/PROFIL */}
       <Tab.Screen
         name="About"
         component={AboutScreen}
