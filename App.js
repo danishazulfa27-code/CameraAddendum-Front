@@ -10,6 +10,8 @@ import LoginScreen from "./pages/LoginScreen";
 import HomeScreen from "./pages/HomeScreen";
 import HistoryScreen from "./pages/HistoryScreen";
 import DetailScreen from "./pages/DetailScreen";
+// 1. IMPORT FILE ABOUT SCREEN (Sesuaikan path folder kamu)
+import AboutScreen from "./pages/AboutScreen"; 
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -56,6 +58,17 @@ function AppTabs() {
           tabBarLabel: "Riwayat",
           tabBarIcon: ({ color }) => (
             <MaterialIcons name="history" size={24} color={color} />
+          ),
+        }}
+      />
+      {/* 2. TAMBAHKAN TAB SCREEN UNTUK ABOUT/PROFIL */}
+      <Tab.Screen
+        name="About"
+        component={AboutScreen}
+        options={{
+          tabBarLabel: "Profil",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="person" size={24} color={color} />
           ),
         }}
       />
